@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KreditFlex India | Instant Personal Loan Portal</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="viewport-app">
+    
+    <!-- Top Navigation -->
+    <header class="top-navbar">
+      <div class="brand-group">
+        <div class="brand-logo">₹</div>
+        <div class="brand-name">Kredit<span>Flex</span></div>
+      </div>
+      <div class="nav-trust-pills">
+        <div class="pill-item highlight">
+          <span>⚡ Instant UPI/Bank Payout</span>
+        </div>
+        <div class="pill-item">
+          <span>🛡️ RBI Approved NBFC</span>
+        </div>
+        <div class="pill-item">
+          <span>🇮🇳 100% Paperless KYC</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard-body">
+      
+      <!-- LEFT HERO PANEL -->
+      <aside class="left-hero-panel">
+        <div class="hero-content">
+          <div class="hero-badge">🎉 Festive Pre-Approved Offer</div>
+          
+          <h1 class="hero-title">
+            Instant Personal Loans <span>Up to ₹5 Lakhs</span>
+          </h1>
+          
+          <p class="hero-desc">
+            Skip the bank queues. Get your credit limit approved instantly with Aadhaar-linked digital KYC. Direct transfer in 10 mins.
+          </p>
+
+          <!-- Interactive Live EMI Preview Widget -->
+          <div class="live-credit-card">
+            <div class="card-label">Your Estimated Eligibility</div>
+            <div class="credit-amount-hero" id="heroAmountDisplay">₹1,00,000</div>
+            
+            <div class="feature-list">
+              <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Monthly EMI: <strong id="heroEmiDisplay" style="color: var(--gold);">₹8,885</strong> /mo</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Tenure: <strong id="heroTenureDisplay" style="color: #fff;">12 Months</strong></span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">✓</div>
+                <span>Rate: <strong style="color: var(--accent-green);">12.5% p.a. (Fixed)</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="made-in-india">
+          <span class="flag">🇮🇳</span> 
+          <span>Made with ❤️ for Bharat • Safe & Secure</span>
+        </div>
+      </aside>
+
+      <!-- RIGHT WIZARD PANEL -->
+      <main class="right-wizard-panel">
+        
+        <!-- Header Stepper -->
+        <div class="wizard-header-stepper">
+          <div class="stepper-track">
+            <div class="stepper-progress-fill" id="progressFill"></div>
+            <div class="step-node-wrapper active" data-step-indicator="1">
+              <div class="step-circle">1</div>
+              <div class="step-title-text">Amount</div>
+            </div>
+            <div class="step-node-wrapper" data-step-indicator="2">
+              <div class="step-circle">2</div>
+              <div class="step-title-text">KYC</div>
+            </div>
+            <div class="step-node-wrapper" data-step-indicator="3">
+              <div class="step-circle">3</div>
+              <div class="step-title-text">Work</div>
+            </div>
+            <div class="step-node-wrapper" data-step-indicator="4">
+              <div class="step-circle">4</div>
+              <div class="step-title-text">Payout</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wizard Form Content -->
+        <form id="loanWizardForm" class="wizard-content-body" onsubmit="return false;">
+          
+          <!-- STEP 1: Loan Amount & Calculator -->
+          <section class="wizard-step active" data-step="1">
+            <div class="step-header-block">
+              <h2>Customize Your Loan</h2>
+              <p>Adjust the sliders below to fit your monthly budget perfectly.</p>
+            </div>
+
+            <div class="calc-card-panel">
+              <div class="range-group">
+                <div class="range-header-row">
+                  <span class="range-label-title">I need (₹)</span>
+                  <span class="range-value-pill" id="calcAmountVal">₹1,00,000</span>
+                </div>
+                <input type="range" id="loanAmount" min="10000" max="500000" step="5000" value="100000">
+                <div class="range-bounds">
+                  <span>₹10,000</span>
+                  <span>₹5,00,000</span>
+                </div>
+              </div>
+
+              <div class="range-group">
+                <div class="range-header-row">
+                  <span class="range-label-title">For a duration of</span>
+                  <span class="range-value-pill" id="calcTenureVal" style="color: var(--brand-dark); background: var(--bg-light); border: 1px solid var(--border-color);">12 Months</span>
+                </div>
+                <input type="range" id="loanTenure" min="3" max="36" step="3" value="12">
+                <div class="range-bounds">
+                  <span>3 Months</span>
+                  <span>36 Months</span>
+                </div>
+              </div>
+
+              <!-- Calculation Breakdown -->
+              <div class="emi-summary-card">
+                <div class="emi-main-row">
+                  <span class="emi-label">Estimated Monthly EMI</span>
+                  <span class="emi-value" id="calcEmiVal">₹8,885</span>
+                </div>
+                <div class="data-row">
+                  <span>Interest Rate (p.a.)</span>
+                  <span class="bold">12.5%</span>
+                </div>
+                <div class="data-row">
+                  <span>Processing Fee (Inc. 18% GST)</span>
+                  <span class="bold" id="calcFeeVal">₹2,360</span>
+                </div>
+                <div class="data-row" style="margin-top: 16px; padding-top: 16px; border-top: 1px dashed #CBD5E1;">
+                  <span style="color: var(--brand-dark); font-weight: 700;">In-Hand Amount</span>
+                  <span class="bold" id="calcNetVal" style="color: var(--brand-dark); font-size: 1.1rem;">₹97,640</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 2: KYC & Identity Information -->
+          <section class="wizard-step" data-step="2">
+            <div class="step-header-block">
+              <h2>Verify Your Identity</h2>
+              <p>Provide details exactly as printed on your PAN and Aadhaar cards.</p>
+            </div>
+
+            <div class="info-banner">
+              <span>🛡️ <strong>100% Safe:</strong> Checking your pre-approved limit will NOT impact your CIBIL score.</span>
+            </div>
+
+            <div class="form-grid-layout">
+              <div class="input-box full-width">
+                <label for="fullName">Full Name (As per PAN)</label>
+                <div class="input-field-wrap">
+                  <span class="field-icon">👤</span>
+                  <input type="text" id="fullName" placeholder="e.g. Rahul Sharma" required>
+                </div>
+                <span class="error-hint">Please enter your full name.</span>
+              </div>
+
+              <div class="input-box">
+                <label for="panNum">PAN Card Number</label>
+                <div class="input-field-wrap">
+                  <span class="field-icon">🪪</span>
+                  <input type="text" id="panNum" placeholder="ABCDE1234F" pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}" maxlength="10" style="text-transform: uppercase;" required>
+                </div>
+                <span class="error-hint">Enter valid 10-character PAN.</span>
+              </div>
+
+              <div class="input-box">
+                <label for="mobile">Aadhaar Linked Mobile</label>
+                <div class="input-field-wrap">
+                  <span class="field-icon">📱</span>
+                  <input type="tel" id="mobile" placeholder="9876543210" pattern="[6-9][0-9]{9}" maxlength="10" required>
+                </div>
+                <span class="error-hint">Valid 10-digit mobile number required.</span>
+              </div>
+
+              <div class="input-box">
+                <label for="email">Email Address</label>
+                <div class="input-field-wrap">
+                  <span class="field-icon">✉️</span>
+                  <input type="email" id="email" placeholder="rahul@gmail.com" required>
+                </div>
+                <span class="error-hint">Valid email address required.</span>
+              </div>
+
+              <div class="input-box">
+                <label for="pincode">Current Area Pincode</label>
+                <div class="input-field-wrap">
+                  <span class="field-icon">📍</span>
+                  <input type="text" id="pincode" placeholder="400001" pattern="[0-9]{6}" maxlength="6" required>
+                </div>
+                <span class="error-hint">Valid 6-digit Pincode required.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 3: Employment Details -->
+          <section class="wizard-step" data-step="3">
+            <div class="step-header-block">
+              <h2>Employment Details</h2>
+              <p>We use this to unlock the best interest rates for you.</p>
+            </div>
+
+            <div class="form-grid-layout">
+              <div class="input-box full-width">
+                <label for="empType">Employment Type</label>
+                <div class="input-field-wrap">
+                  <span class="field-icon">💼</span>
+                  <select id="empType" required>
+                    <option value="">Select Work Category</option>
+                    <option value="Salaried">Salaried (Private / Govt)</option>
+                    <option value="Self-Employed">Self-Employed / Business Owner</option>
+                    <option value="Freelancer">Freelancer / Consultant</option>
+                  </select>
+                </div>
+                <span class="error-hint">Please select employment type.</span>
+              </div>
+
+              <div class="input-box">
+                <label for="company">Company / Shop Name</label>
+                <div class="input-field-wrap">
+                  <span class="field-icon">🏢</span>
+                  <input type="text" id="company" placeholder="e.g. TCS / Sharma Traders" required>
+                </div>
+                <span class="error-hint">Entity name is required.</span>
+              </div>
+
+              <div class="input-box">
+                <label for="income">Monthly In-Hand Income (₹)</label>
+                <div class="input-field-wrap">
+                  <span class="field-icon">₹</span>
+                  <input type="number" id="income" placeholder="e.g. 45000" min="15000" required>
+                </div>
+                <span class="error-hint">Minimum monthly income requirement is ₹15,000.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 4: Bank Details & Disbursal -->
+          <section class="wizard-step" data-step="4">
+            <div class="step-header-block">
+              <h2>Bank Account for Payout</h2>
+              <p>Where should we send your money? (Must match your PAN name)</p>
+            </div>
+
+            <div class="form-grid-layout">
+              <div class="input-box full-width">
+                <label for="bankSelect">Select Bank</label>
+                <div class="input-field-wrap">
+                  <span class="field-icon">🏦</span>
+                  <select id="bankSelect" required>
+                    <option value="">Choose your bank</option>
+                    <option value="HDFC Bank">HDFC Bank</option>
+                    <option value="State Bank of India">State Bank of India (SBI)</option>
+                    <option value="ICICI Bank">ICICI Bank</option>
+                    <option value="Axis Bank">Axis Bank</option>
+                    <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                    <option value="Bank of Baroda">Bank of Baroda</option>
+                    <option value="Punjab National Bank">Punjab National Bank</option>
+                    <option value="Other">Other Bank</option>
+                  </select>
+                </div>
+                <span class="error-hint">Please select your bank.</span>
+              </div>
+
+              <div class="input-box">
+                <label for="accNumber">Account Number</label>
+                <div class="input-field-wrap">
+                  <span class="field-icon">🔒</span>
+                  <input type="password" id="accNumber" placeholder="Enter Account Number" required>
+                </div>
+                <span class="error-hint">Account number is required.</span>
+              </div>
+
+              <div class="input-box">
+                <label for="ifsc">Bank IFSC Code</label>
+                <div class="input-field-wrap">
+                  <span class="field-icon">🔍</span>
+                  <input type="text" id="ifsc" placeholder="e.g. SBIN0001234" pattern="[A-Za-z]{4}0[A-Za-z0-9]{6}" maxlength="11" style="text-transform: uppercase;" required>
+                </div>
+                <span class="error-hint">Valid 11-digit IFSC code required.</span>
+              </div>
+            </div>
+
+            <!-- Review Box -->
+            <div class="final-review-card">
+              <h4>Application Summary</h4>
+              <div class="review-grid">
+                <div class="review-item">
+                  <span class="lbl">Loan Amount</span>
+                  <span class="val" id="revAmount">₹1,00,000</span>
+                </div>
+                <div class="review-item">
+                  <span class="lbl">Monthly EMI</span>
+                  <span class="val" id="revEmi" style="color: var(--gold);">₹8,885</span>
+                </div>
+                <div class="review-item">
+                  <span class="lbl">Applicant Name</span>
+                  <span class="val" id="revName">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="lbl">Tenure</span>
+                  <span class="val" id="revTenure">12 Months</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="terms-row">
+              <input type="checkbox" id="terms" required>
+              <label for="terms">
+                I agree to the Terms & Conditions and hereby appoint KreditFlex as my authorized representative to fetch my CIBIL/Experian credit report.
+              </label>
+            </div>
+          </section>
+
+        </form>
+
+        <!-- Footer Control Buttons -->
+        <footer class="wizard-footer-controls">
+          <button type="button" id="prevBtn" class="btn btn-secondary" style="display: none;">← Back</button>
+          <button type="button" id="nextBtn" class="btn btn-primary">Proceed to Next Step ➔</button>
+          <button type="submit" id="submitBtn" class="btn btn-success" style="display: none;">Get Money Instantly ⚡</button>
+        </footer>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Success Confirmation Modal -->
+  <div class="modal-backdrop" id="successModal">
+    <div class="modal-box">
+      <div class="modal-icon-circle">✓</div>
+      <h3>Disbursal Initiated!</h3>
+      <p>Congratulations! Your loan is approved. Funds are being transferred via IMPS/NEFT to your bank account.</p>
+      
+      <div class="ref-badge" id="refId">Ref ID: #KBD-IN-89301</div>
+
+      <p style="font-size: 0.9rem; color: var(--text-muted); background: var(--bg-light); padding: 12px; border-radius: 8px;">
+        <strong>Expected Credit Time:</strong> ~5 to 10 Minutes<br>
+        We've sent an SMS confirmation to your mobile.
+      </p>
+
+      <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="window.location.reload();">Back to Home</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
