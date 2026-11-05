@@ -1,5 +1,3 @@
-# KREDIT-FLEX
-This is a loan applications frontend page
 # KreditFlex India — Instant Personal Loan Portal 🇮🇳
 
 A modern, responsive, single-file frontend template designed for Indian fintech platforms. **KreditFlex India** provides a seamless multi-step loan application experience complete with an interactive EMI calculator, live eligibility sync, client-side input validation, and a secure disbursement confirmation modal.
